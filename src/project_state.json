@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "A 2D platformer action game inspired by Ninja Arashi, featuring ninja combat and platforming mechanics",
+  "architectural_notes": [
+    "2D side-scrolling platformer architecture",
+    "Physics-based movement system for platforming",
+    "Enemy AI system for combat encounters",
+    "Level progression and checkpoint system"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Pixel art ninja character sprite sheet with idle, run, jump, attack, and wall slide animations on transparent background (ninja-sprite.dim_512x256.png)\n- Dark atmospheric game background with shadowy buildings and purple sky (game-background.dim_1920x1080.png)\n- Simple enemy character sprite in pixel art style for patrol guards (enemy-guard.dim_128x128.png)\n- Spike trap hazard graphic in pixel art style (spike-trap.dim_64x64.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-2d-side-scrolling-platformer-game-environment-with-a-ninja-character-that-can-move-left-and-right-using-arrow-keys-or-wasd-controls",
+      "title": "Create a 2D side-scrolling platformer game environment with a ninja character that can move left and right using arrow keys or WASD controls",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-jumping-mechanics-with-realistic-physics-including-gravity-allowing-the-ninja-to-jump-using-spacebar-or-up-arrow-key",
+      "title": "Implement jumping mechanics with realistic physics including gravity, allowing the ninja to jump using spacebar or up arrow key",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-wall-climbing-and-wall-jump-mechanics-allowing-the-ninja-to-stick-to-walls-and-jump-off-them",
+      "title": "Add wall climbing and wall jump mechanics allowing the ninja to stick to walls and jump off them",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-basic-ninja-combat-system-with-melee-attack-using-a-key-e-g-z-or-left-mouse-button-that-can-damage-enemies",
+      "title": "Implement basic ninja combat system with melee attack using a key (e.g., Z or left mouse button) that can damage enemies",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-simple-combo-system-allowing-the-ninja-to-chain-attacks-with-sequential-key-presses-for-increased-damage",
+      "title": "Create a simple combo system allowing the ninja to chain attacks with sequential key presses for increased damage",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-and-implement-at-least-one-playable-level-with-platforms-at-varying-heights-gaps-to-jump-across-and-obstacles-to-navigate",
+      "title": "Design and implement at least one playable level with platforms at varying heights, gaps to jump across, and obstacles to navigate",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-enemy-ai-with-basic-patrol-behavior-and-collision-detection-that-damages-the-player-on-contact",
+      "title": "Add enemy AI with basic patrol behavior and collision detection that damages the player on contact",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-player-health-system-with-visual-health-bar-and-game-over-state-when-health-reaches-zero",
+      "title": "Implement player health system with visual health bar and game over state when health reaches zero",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-hazards-like-spikes-or-pits-that-instantly-kill-or-heavily-damage-the-player-on-contact",
+      "title": "Add hazards like spikes or pits that instantly kill or heavily damage the player on contact",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-dark-atmospheric-visual-theme-with-a-moody-color-palette-featuring-deep-purples-blacks-and-accent-lighting-to-create-a-ninja-themed-aesthetic",
+      "title": "Implement a dark, atmospheric visual theme with a moody color palette featuring deep purples, blacks, and accent lighting to create a ninja-themed aesthetic",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create 2D platformer game with ninja character",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement ninja combat mechanics (attacks, combos)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add platforming mechanics (jumping, wall climbing, running)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Create level design with obstacles and enemies",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "2d",
+  "projectName": "Ninja Shadow",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

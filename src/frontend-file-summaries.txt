@@ -1,0 +1,22 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup and ThemeProvider, routing to the game page.",
+  "frontend/src/pages/GamePage.tsx": "Game page component managing game state (health, combo, game over) and rendering the game canvas with UI overlays.",
+  "frontend/src/components/Game/GameCanvas.tsx": "React Three Fiber canvas component with orthographic camera, lighting, and fog for 2D platformer rendering, with fixed useRef initialization.",
+  "frontend/src/components/Game/NinjaCharacter.tsx": "Main player character component with movement physics, jumping, wall climbing, combat system, collision detection, and health management.",
+  "frontend/src/components/Game/Level.tsx": "Level renderer component that displays platforms, walls, enemies, hazards, and the goal marker.",
+  "frontend/src/components/Game/Enemy.tsx": "Enemy character component with patrol AI, sprite rendering, and health tracking.",
+  "frontend/src/components/Game/Hazard.tsx": "Hazard component rendering spike traps using the generated sprite texture.",
+  "frontend/src/components/Game/UI/HealthBar.tsx": "Health bar UI component displaying current and max health with gradient color based on health percentage.",
+  "frontend/src/components/Game/UI/ComboCounter.tsx": "Combo counter UI component showing the current combo multiplier with animated styling.",
+  "frontend/src/components/Game/UI/GameOverScreen.tsx": "Game over screen overlay with restart button and atmospheric styling.",
+  "frontend/src/components/Game/UI/GameInstructions.tsx": "Initial instructions screen explaining controls and game mechanics with start button and footer attribution.",
+  "frontend/src/hooks/useKeyboardInput.ts": "Custom hook managing keyboard input state for movement, jumping, and attack controls.",
+  "frontend/src/hooks/useMouseInput.ts": "Custom hook managing mouse button state for attack input.",
+  "frontend/src/hooks/useEnemyAI.ts": "Custom hook implementing enemy patrol AI with boundary detection and direction changes.",
+  "frontend/src/utils/physics.ts": "Physics utility functions for gravity, collision detection with platforms and walls.",
+  "frontend/src/utils/combat.ts": "Combat utility functions for attack hitbox calculation and combo damage multipliers, with proper THREE import.",
+  "frontend/src/data/levelData.ts": "Level data structure and configuration defining platforms, walls, enemies, hazards, and spawn points.",
+  "frontend/src/hooks/useQueries.ts": "Empty file as game logic runs entirely client-side without backend queries.",
+  "frontend/src/index.css": "Global styles with dark ninja-themed OKLCH color system featuring deep purples and blacks.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom ninja theme colors and design tokens."
+}

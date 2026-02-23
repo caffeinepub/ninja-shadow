@@ -1,0 +1,222 @@
+{
+  "kind": "build_request",
+  "title": "Create 2D ninja platformer game with combat and movement mechanics",
+  "projectName": "Ninja Shadow",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a 2D side-scrolling platformer game environment with a ninja character that can move left and right using arrow keys or WASD controls",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a game like ninja arashi"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Ninja character renders on screen as a 2D sprite or shape",
+        "Left/right arrow keys or A/D keys move the character horizontally",
+        "Character movement is smooth and responsive",
+        "Camera follows the character as they move through the level"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement jumping mechanics with realistic physics including gravity, allowing the ninja to jump using spacebar or up arrow key",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a game like ninja arashi"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Spacebar or up arrow triggers a jump",
+        "Jump has an arc with gravity pulling the character down",
+        "Character cannot jump while already in mid-air (no double jump initially)",
+        "Jump height is appropriate for platforming gameplay"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add wall climbing and wall jump mechanics allowing the ninja to stick to walls and jump off them",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a game like ninja arashi"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Character can cling to vertical walls when jumping against them",
+        "While on a wall, pressing jump launches the character away from the wall",
+        "Wall slide has a slower descent speed than free fall",
+        "Wall jump provides horizontal momentum away from the wall"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement basic ninja combat system with melee attack using a key (e.g., Z or left mouse button) that can damage enemies",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a game like ninja arashi"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Pressing attack key triggers a melee attack animation",
+        "Attack has a hitbox that detects collision with enemies",
+        "Enemies take damage when hit by the attack",
+        "Attack has a brief cooldown to prevent spam"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create a simple combo system allowing the ninja to chain attacks with sequential key presses for increased damage",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a game like ninja arashi"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Pressing attack multiple times in succession triggers different attack animations",
+        "Combo counter displays current combo level",
+        "Later attacks in the combo deal more damage",
+        "Combo resets after a short period of no attacks"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Design and implement at least one playable level with platforms at varying heights, gaps to jump across, and obstacles to navigate",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a game like ninja arashi"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Level contains multiple platforms with different elevations",
+        "Level has gaps that require jumping to cross",
+        "Level includes walls suitable for wall climbing",
+        "Level has a clear start and end point",
+        "Level layout tests the player's movement and jumping skills"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add enemy AI with basic patrol behavior and collision detection that damages the player on contact",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a game like ninja arashi"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Enemies spawn in the level and move in patrol patterns",
+        "Enemies turn around when reaching patrol boundaries",
+        "Contact with enemies reduces player health",
+        "Enemies can be defeated by player attacks",
+        "Defeated enemies disappear or play death animation"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement player health system with visual health bar and game over state when health reaches zero",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a game like ninja arashi"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Health bar displays at the top of the screen",
+        "Health decreases when player takes damage from enemies or hazards",
+        "Health bar visually updates in real-time",
+        "Game over screen appears when health reaches zero",
+        "Player can restart the level from the game over screen"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add hazards like spikes or pits that instantly kill or heavily damage the player on contact",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a game like ninja arashi"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Spikes or hazardous objects are visible in the level",
+        "Touching spikes deals significant damage or causes instant death",
+        "Player respawns at the last checkpoint after death from hazards",
+        "Hazards are clearly distinguishable from safe terrain"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Implement a dark, atmospheric visual theme with a moody color palette featuring deep purples, blacks, and accent lighting to create a ninja-themed aesthetic",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color scheme uses dark backgrounds with purple and black tones",
+        "UI elements use consistent styling matching the dark theme",
+        "Lighting effects create atmosphere and highlight important elements",
+        "Visual style is cohesive across all game screens and menus"
+      ]
+    }
+  ],
+  "constraints": [
+    "Must use React Three Fiber for 2D game rendering (using orthographic camera for 2D perspective)",
+    "All game logic must run on the frontend",
+    "Physics and collision detection must be handled client-side",
+    "Backend should only be used for score persistence or multiplayer features if added later"
+  ],
+  "nonGoals": [
+    "Multiplayer functionality",
+    "Persistent online leaderboards",
+    "Mobile touch controls",
+    "Sound effects and music (can be added later)",
+    "Multiple playable characters",
+    "Story or cutscenes",
+    "Advanced particle effects"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Pixel art ninja character sprite sheet with idle, run, jump, attack, and wall slide animations on transparent background (ninja-sprite.dim_512x256.png)",
+      "Dark atmospheric game background with shadowy buildings and purple sky (game-background.dim_1920x1080.png)",
+      "Simple enemy character sprite in pixel art style for patrol guards (enemy-guard.dim_128x128.png)",
+      "Spike trap hazard graphic in pixel art style (spike-trap.dim_64x64.png)"
+    ],
+    "edits": []
+  }
+}

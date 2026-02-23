@@ -1,0 +1,315 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Create 2D ninja platformer game with combat and movement mechanics",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a 2D side-scrolling platformer game environment with a ninja character that can move left and right using arrow keys or WASD controls",
+      "acceptanceCriteria": [
+        "Ninja character renders on screen as a 2D sprite or shape",
+        "Left/right arrow keys or A/D keys move the character horizontally",
+        "Character movement is smooth and responsive",
+        "Camera follows the character as they move through the level"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Game/NinjaCharacter.tsx",
+          "operation": "create",
+          "description": "Create the ninja character component using React Three Fiber with orthographic camera for 2D rendering. Implement horizontal movement controlled by arrow keys or WASD. Use the generated ninja sprite sheet at frontend/public/assets/generated/ninja-sprite.dim_512x256.png as texture for the character sprite. Handle keyboard input state and update character position accordingly."
+        },
+        {
+          "path": "frontend/src/components/Game/GameCanvas.tsx",
+          "operation": "create",
+          "description": "Create the main game canvas component using React Three Fiber Canvas with orthographic camera configuration for 2D side-scrolling perspective. Set up the camera to follow the ninja character's horizontal position. Configure canvas dimensions and rendering settings appropriate for a 2D platformer."
+        },
+        {
+          "path": "frontend/src/hooks/useKeyboardInput.ts",
+          "operation": "create",
+          "description": "Create a custom hook to handle keyboard input state for movement controls (arrow keys and WASD). Track key press and release events, providing a clean interface for the character component to query current input state."
+        },
+        {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "operation": "create",
+          "description": "Create the main game page that hosts the GameCanvas component. Set up the game container with appropriate styling for full-screen or fixed-size game view."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a route for the game page to make it accessible. Wire the GamePage component into the application routing structure so users can navigate to the game."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement jumping mechanics with realistic physics including gravity, allowing the ninja to jump using spacebar or up arrow key",
+      "acceptanceCriteria": [
+        "Spacebar or up arrow triggers a jump",
+        "Jump has an arc with gravity pulling the character down",
+        "Character cannot jump while already in mid-air (no double jump initially)",
+        "Jump height is appropriate for platforming gameplay"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Game/NinjaCharacter.tsx",
+          "operation": "modify",
+          "description": "Add vertical velocity and jumping mechanics to the ninja character. Implement gravity that pulls the character down when airborne. Handle spacebar and up arrow key presses to trigger jumps with appropriate initial velocity. Track grounded state to prevent mid-air jumping."
+        },
+        {
+          "path": "frontend/src/hooks/useKeyboardInput.ts",
+          "operation": "modify",
+          "description": "Extend the keyboard input hook to track spacebar and up arrow key presses for jump input."
+        },
+        {
+          "path": "frontend/src/utils/physics.ts",
+          "operation": "create",
+          "description": "Create physics utility functions for gravity calculations, velocity updates, and collision detection with ground surfaces. Define constants for gravity strength, jump velocity, and terminal velocity."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add wall climbing and wall jump mechanics allowing the ninja to stick to walls and jump off them",
+      "acceptanceCriteria": [
+        "Character can cling to vertical walls when jumping against them",
+        "While on a wall, pressing jump launches the character away from the wall",
+        "Wall slide has a slower descent speed than free fall",
+        "Wall jump provides horizontal momentum away from the wall"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Game/NinjaCharacter.tsx",
+          "operation": "modify",
+          "description": "Add wall detection and wall cling state to the ninja character. Implement wall slide physics with reduced descent speed. Add wall jump mechanic that launches the character horizontally away from the wall when jump is pressed while wall sliding. Use the wall slide animation frame from the ninja sprite sheet at frontend/public/assets/generated/ninja-sprite.dim_512x256.png."
+        },
+        {
+          "path": "frontend/src/utils/physics.ts",
+          "operation": "modify",
+          "description": "Add collision detection functions for vertical wall surfaces. Implement wall slide velocity calculations and wall jump vector calculations."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement basic ninja combat system with melee attack using a key (e.g., Z or left mouse button) that can damage enemies",
+      "acceptanceCriteria": [
+        "Pressing attack key triggers a melee attack animation",
+        "Attack has a hitbox that detects collision with enemies",
+        "Enemies take damage when hit by the attack",
+        "Attack has a brief cooldown to prevent spam"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Game/NinjaCharacter.tsx",
+          "operation": "modify",
+          "description": "Add melee attack state and animation to the ninja character. Implement attack cooldown timer. Handle Z key and left mouse button input to trigger attacks. Use the attack animation frames from the ninja sprite sheet at frontend/public/assets/generated/ninja-sprite.dim_512x256.png. Create an attack hitbox that activates during the attack animation."
+        },
+        {
+          "path": "frontend/src/hooks/useKeyboardInput.ts",
+          "operation": "modify",
+          "description": "Extend the keyboard input hook to track Z key presses for attack input."
+        },
+        {
+          "path": "frontend/src/hooks/useMouseInput.ts",
+          "operation": "create",
+          "description": "Create a custom hook to handle mouse click events for attack input, tracking left mouse button state."
+        },
+        {
+          "path": "frontend/src/utils/combat.ts",
+          "operation": "create",
+          "description": "Create combat utility functions for hitbox calculations, damage application, and attack cooldown management. Define constants for attack range, damage values, and cooldown duration."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create a simple combo system allowing the ninja to chain attacks with sequential key presses for increased damage",
+      "acceptanceCriteria": [
+        "Pressing attack multiple times in succession triggers different attack animations",
+        "Combo counter displays current combo level",
+        "Later attacks in the combo deal more damage",
+        "Combo resets after a short period of no attacks"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Game/NinjaCharacter.tsx",
+          "operation": "modify",
+          "description": "Add combo tracking state to the ninja character. Implement combo chain detection that advances to the next attack in the sequence when the attack key is pressed during an active combo window. Reset combo after a timeout period. Cycle through different attack animation frames from the ninja sprite sheet for each combo stage."
+        },
+        {
+          "path": "frontend/src/components/Game/UI/ComboCounter.tsx",
+          "operation": "create",
+          "description": "Create a combo counter UI component that displays the current combo level. Position it prominently on the screen and update it in real-time as the combo increases. Use styling that matches the dark ninja theme with purple accents."
+        },
+        {
+          "path": "frontend/src/utils/combat.ts",
+          "operation": "modify",
+          "description": "Add combo system logic including combo window timing, damage multiplier calculations based on combo level, and combo reset conditions."
+        },
+        {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "operation": "modify",
+          "description": "Wire the ComboCounter component into the game page, passing the current combo state from the character component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Design and implement at least one playable level with platforms at varying heights, gaps to jump across, and obstacles to navigate",
+      "acceptanceCriteria": [
+        "Level contains multiple platforms with different elevations",
+        "Level has gaps that require jumping to cross",
+        "Level includes walls suitable for wall climbing",
+        "Level has a clear start and end point",
+        "Level layout tests the player's movement and jumping skills"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Game/Level.tsx",
+          "operation": "create",
+          "description": "Create the level component that renders platforms, walls, and ground surfaces using React Three Fiber. Use the generated game background at frontend/public/assets/generated/game-background.dim_1920x1080.png as the level backdrop. Define level geometry with platforms at varying heights, gaps requiring jumps, and vertical walls for climbing. Mark start and end positions."
+        },
+        {
+          "path": "frontend/src/data/levelData.ts",
+          "operation": "create",
+          "description": "Define level layout data structure containing platform positions, sizes, wall positions, start point, and end point coordinates. Create at least one complete level design that tests movement, jumping, and wall climbing mechanics."
+        },
+        {
+          "path": "frontend/src/components/Game/GameCanvas.tsx",
+          "operation": "modify",
+          "description": "Wire the Level component into the game canvas, passing the level data and handling level completion detection when the player reaches the end point."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add enemy AI with basic patrol behavior and collision detection that damages the player on contact",
+      "acceptanceCriteria": [
+        "Enemies spawn in the level and move in patrol patterns",
+        "Enemies turn around when reaching patrol boundaries",
+        "Contact with enemies reduces player health",
+        "Enemies can be defeated by player attacks",
+        "Defeated enemies disappear or play death animation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Game/Enemy.tsx",
+          "operation": "create",
+          "description": "Create the enemy component using React Three Fiber. Use the generated enemy sprite at frontend/public/assets/generated/enemy-guard.dim_128x128.png as the enemy texture. Implement patrol AI that moves the enemy between two points, turning around at boundaries. Handle collision detection with the player character to apply damage. Implement health tracking and defeat state that removes or hides the enemy."
+        },
+        {
+          "path": "frontend/src/hooks/useEnemyAI.ts",
+          "operation": "create",
+          "description": "Create a custom hook for enemy AI logic handling patrol movement, boundary detection, direction changes, and collision detection with player and attacks."
+        },
+        {
+          "path": "frontend/src/data/levelData.ts",
+          "operation": "modify",
+          "description": "Add enemy spawn positions and patrol boundaries to the level data structure."
+        },
+        {
+          "path": "frontend/src/components/Game/Level.tsx",
+          "operation": "modify",
+          "description": "Wire enemy components into the level, spawning enemies at defined positions with their patrol parameters from level data."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement player health system with visual health bar and game over state when health reaches zero",
+      "acceptanceCriteria": [
+        "Health bar displays at the top of the screen",
+        "Health decreases when player takes damage from enemies or hazards",
+        "Health bar visually updates in real-time",
+        "Game over screen appears when health reaches zero",
+        "Player can restart the level from the game over screen"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Game/NinjaCharacter.tsx",
+          "operation": "modify",
+          "description": "Add health state to the ninja character. Implement damage handling that reduces health when colliding with enemies or hazards. Trigger game over state when health reaches zero."
+        },
+        {
+          "path": "frontend/src/components/Game/UI/HealthBar.tsx",
+          "operation": "create",
+          "description": "Create a health bar UI component that displays at the top of the screen. Implement visual representation of current health versus maximum health. Update the display in real-time as health changes. Use dark theme styling with purple accents matching the game aesthetic."
+        },
+        {
+          "path": "frontend/src/components/Game/UI/GameOverScreen.tsx",
+          "operation": "create",
+          "description": "Create a game over screen component that appears when player health reaches zero. Include a restart button that reloads the level. Use dark atmospheric styling consistent with the ninja theme."
+        },
+        {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "operation": "modify",
+          "description": "Wire the HealthBar component into the game page UI overlay, passing current health state. Wire the GameOverScreen component and handle level restart functionality."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add hazards like spikes or pits that instantly kill or heavily damage the player on contact",
+      "acceptanceCriteria": [
+        "Spikes or hazardous objects are visible in the level",
+        "Touching spikes deals significant damage or causes instant death",
+        "Player respawns at the last checkpoint after death from hazards",
+        "Hazards are clearly distinguishable from safe terrain"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Game/Hazard.tsx",
+          "operation": "create",
+          "description": "Create the hazard component for spike traps and other dangerous elements. Use the generated spike trap graphic at frontend/public/assets/generated/spike-trap.dim_64x64.png as the spike hazard texture. Implement collision detection that applies heavy damage or instant death to the player on contact."
+        },
+        {
+          "path": "frontend/src/data/levelData.ts",
+          "operation": "modify",
+          "description": "Add hazard positions and checkpoint locations to the level data structure."
+        },
+        {
+          "path": "frontend/src/components/Game/Level.tsx",
+          "operation": "modify",
+          "description": "Wire hazard components into the level at defined positions from level data. Implement checkpoint system and respawn functionality."
+        },
+        {
+          "path": "frontend/src/components/Game/NinjaCharacter.tsx",
+          "operation": "modify",
+          "description": "Add respawn logic to the ninja character that resets position to the last checkpoint when killed by hazards. Handle instant death state for fatal hazards."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Implement a dark, atmospheric visual theme with a moody color palette featuring deep purples, blacks, and accent lighting to create a ninja-themed aesthetic",
+      "acceptanceCriteria": [
+        "Color scheme uses dark backgrounds with purple and black tones",
+        "UI elements use consistent styling matching the dark theme",
+        "Lighting effects create atmosphere and highlight important elements",
+        "Visual style is cohesive across all game screens and menus"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define CSS custom properties for the dark ninja theme color palette including deep purples, blacks, and accent colors. Set global background and text colors to match the atmospheric aesthetic."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend the Tailwind configuration with custom theme colors for the ninja aesthetic including dark purple, deep black, and accent lighting colors. Configure color scheme to support the moody atmosphere throughout UI components."
+        },
+        {
+          "path": "frontend/src/components/Game/GameCanvas.tsx",
+          "operation": "modify",
+          "description": "Configure scene lighting and fog effects in React Three Fiber to create atmospheric depth. Use purple-tinted ambient lighting and directional lights to highlight key gameplay elements while maintaining the dark aesthetic."
+        },
+        {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "operation": "modify",
+          "description": "Apply dark theme styling to the game page container and UI overlays using the defined color palette from Tailwind configuration."
+        }
+      ]
+    }
+  ]
+}

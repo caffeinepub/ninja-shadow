@@ -1,0 +1,212 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-2d-side-scrolling-platformer-game-environment-with-a-ninja-character-that-can-move-left-and-right-using-arrow-keys-or-wasd-controls",
+      "featureTitle": "Create a 2D side-scrolling platformer game environment with a ninja character that can move left and right using arrow keys or WASD controls",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Game/GameCanvas.tsx",
+        "frontend/src/components/Game/NinjaCharacter.tsx",
+        "frontend/src/hooks/useKeyboardInput.ts",
+        "frontend/src/pages/GamePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-jumping-mechanics-with-realistic-physics-including-gravity-allowing-the-ninja-to-jump-using-spacebar-or-up-arrow-key",
+      "featureTitle": "Implement jumping mechanics with realistic physics including gravity, allowing the ninja to jump using spacebar or up arrow key",
+      "files": [
+        "frontend/src/components/Game/NinjaCharacter.tsx",
+        "frontend/src/hooks/useKeyboardInput.ts",
+        "frontend/src/utils/physics.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-wall-climbing-and-wall-jump-mechanics-allowing-the-ninja-to-stick-to-walls-and-jump-off-them",
+      "featureTitle": "Add wall climbing and wall jump mechanics allowing the ninja to stick to walls and jump off them",
+      "files": [
+        "frontend/src/components/Game/NinjaCharacter.tsx",
+        "frontend/src/utils/physics.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-basic-ninja-combat-system-with-melee-attack-using-a-key-e-g-z-or-left-mouse-button-that-can-damage-enemies",
+      "featureTitle": "Implement basic ninja combat system with melee attack using a key (e.g., Z or left mouse button) that can damage enemies",
+      "files": [
+        "frontend/src/components/Game/NinjaCharacter.tsx",
+        "frontend/src/hooks/useKeyboardInput.ts",
+        "frontend/src/hooks/useMouseInput.ts",
+        "frontend/src/utils/combat.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-simple-combo-system-allowing-the-ninja-to-chain-attacks-with-sequential-key-presses-for-increased-damage",
+      "featureTitle": "Create a simple combo system allowing the ninja to chain attacks with sequential key presses for increased damage",
+      "files": [
+        "frontend/src/components/Game/NinjaCharacter.tsx",
+        "frontend/src/components/Game/UI/ComboCounter.tsx",
+        "frontend/src/pages/GamePage.tsx",
+        "frontend/src/utils/combat.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-and-implement-at-least-one-playable-level-with-platforms-at-varying-heights-gaps-to-jump-across-and-obstacles-to-navigate",
+      "featureTitle": "Design and implement at least one playable level with platforms at varying heights, gaps to jump across, and obstacles to navigate",
+      "files": [
+        "frontend/src/components/Game/GameCanvas.tsx",
+        "frontend/src/components/Game/Level.tsx",
+        "frontend/src/data/levelData.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-enemy-ai-with-basic-patrol-behavior-and-collision-detection-that-damages-the-player-on-contact",
+      "featureTitle": "Add enemy AI with basic patrol behavior and collision detection that damages the player on contact",
+      "files": [
+        "frontend/src/components/Game/Enemy.tsx",
+        "frontend/src/components/Game/Level.tsx",
+        "frontend/src/data/levelData.ts",
+        "frontend/src/hooks/useEnemyAI.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-player-health-system-with-visual-health-bar-and-game-over-state-when-health-reaches-zero",
+      "featureTitle": "Implement player health system with visual health bar and game over state when health reaches zero",
+      "files": [
+        "frontend/src/components/Game/NinjaCharacter.tsx",
+        "frontend/src/components/Game/UI/GameOverScreen.tsx",
+        "frontend/src/components/Game/UI/HealthBar.tsx",
+        "frontend/src/pages/GamePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-hazards-like-spikes-or-pits-that-instantly-kill-or-heavily-damage-the-player-on-contact",
+      "featureTitle": "Add hazards like spikes or pits that instantly kill or heavily damage the player on contact",
+      "files": [
+        "frontend/src/components/Game/Hazard.tsx",
+        "frontend/src/components/Game/Level.tsx",
+        "frontend/src/components/Game/NinjaCharacter.tsx",
+        "frontend/src/data/levelData.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-dark-atmospheric-visual-theme-with-a-moody-color-palette-featuring-deep-purples-blacks-and-accent-lighting-to-create-a-ninja-themed-aesthetic",
+      "featureTitle": "Implement a dark, atmospheric visual theme with a moody color palette featuring deep purples, blacks, and accent lighting to create a ninja-themed aesthetic",
+      "files": [
+        "frontend/src/components/Game/GameCanvas.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/GamePage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
